@@ -87,7 +87,7 @@ async function seedDatabase() {
       price: 5500, // $55.00
       duration: 60,
       category: "Nails",
-      imageUrl: "https://images.unsplash.com/photo-1519014816548-bf5fe059e98b?auto=format&fit=crop&q=80&w=800",
+      imageUrl: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=800",
     });
 
     await storage.createService({
