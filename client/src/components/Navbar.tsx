@@ -12,6 +12,7 @@ export function Navbar() {
     { href: "/", label: "Home" },
     { href: "/services", label: "Services" },
     { href: "/booking", label: "Book Now" },
+    { href: "/my-bookings", label: "My Bookings" },
   ];
 
   const isActive = (path: string) => location === path;

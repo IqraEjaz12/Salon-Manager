@@ -18,6 +18,7 @@ export interface IStorage {
   
   // Appointments
   getAppointments(): Promise<Appointment[]>;
+  getAppointmentsByEmail(email: string): Promise<Appointment[]>;
   createAppointment(appointment: InsertAppointment): Promise<Appointment>;
   updateAppointmentStatus(id: number, status: string): Promise<Appointment | undefined>;
 }
@@ -41,6 +42,14 @@ export class DatabaseStorage implements IStorage {
   // Appointments
   async getAppointments(): Promise<Appointment[]> {
     return await db.select().from(appointments).orderBy(desc(appointments.date));
+  }
+
+  async getAppointmentsByEmail(email: string): Promise<Appointment[]> {
+    return await db
+      .select()
+      .from(appointments)
+      .where(eq(appointments.customerEmail, email))
+      .orderBy(desc(appointments.date));
   }
 
   async createAppointment(insertAppointment: InsertAppointment): Promise<Appointment> {

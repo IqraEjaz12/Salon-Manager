@@ -52,6 +52,19 @@ export async function registerRoutes(
     res.json(appointments);
   });
 
+  app.get('/api/appointments/by-email', async (req, res) => {
+    const email = req.query.email as string;
+    if (!email) {
+      return res.status(400).json({ message: "Email is required" });
+    }
+    try {
+      const appointments = await storage.getAppointmentsByEmail(email);
+      res.json(appointments);
+    } catch (err) {
+      res.status(500).json({ message: "Failed to fetch appointments" });
+    }
+  });
+
   app.patch(api.appointments.updateStatus.path, async (req, res) => {
     const { status } = req.body;
     const updated = await storage.updateAppointmentStatus(Number(req.params.id), status);

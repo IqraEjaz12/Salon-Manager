@@ -49,6 +49,13 @@ export const api = {
         200: z.array(z.custom<typeof appointments.$inferSelect>()),
       },
     },
+    byEmail: { // For user to view their bookings
+      method: 'GET' as const,
+      path: '/api/appointments/by-email',
+      responses: {
+        200: z.array(z.custom<typeof appointments.$inferSelect>()),
+      },
+    },
     updateStatus: {
       method: 'PATCH' as const,
       path: '/api/appointments/:id/status',
