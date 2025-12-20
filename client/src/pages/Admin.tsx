@@ -7,8 +7,8 @@ import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 
 export default function Admin() {
-  const { data: appointments, isLoading } = useAppointments();
-  const { data: services } = useServices();
+  const { data: appointments = [], isLoading, error } = useAppointments();
+  const { data: services = [] } = useServices();
   const { mutate: updateStatus } = useUpdateAppointmentStatus();
   const [filter, setFilter] = useState<'all' | 'pending' | 'confirmed' | 'cancelled'>('all');
 
@@ -52,6 +52,11 @@ export default function Admin() {
         {isLoading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="w-10 h-10 animate-spin text-primary" />
+          </div>
+        ) : error ? (
+          <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-8 text-center">
+            <p className="text-destructive font-medium mb-2">Error loading appointments</p>
+            <p className="text-sm text-muted-foreground">{error instanceof Error ? error.message : 'Failed to fetch appointments'}</p>
           </div>
         ) : (
           <div className="bg-white rounded-xl shadow-sm border border-border overflow-hidden">

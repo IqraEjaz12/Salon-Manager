@@ -26,7 +26,7 @@ const formSchema = api.appointments.create.input.extend({
 });
 
 export default function Booking() {
-  const [location] = useLocation();
+  const [, setLocation] = useLocation();
   // Parse query params manually since wouter doesn't provide a hook for it
   const searchParams = new URLSearchParams(window.location.search);
   const preselectedServiceId = searchParams.get("serviceId");
@@ -54,7 +54,7 @@ export default function Booking() {
         description: "We've received your booking request. You'll receive a confirmation email shortly.",
         variant: "default", 
       });
-      form.reset();
+      setTimeout(() => setLocation('/'), 1500); // Redirect to home after 1.5 seconds
     } catch (error) {
       toast({
         title: "Booking Failed",
