@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import Booking from "@/pages/Booking";
+import BookingConfirmation from "@/pages/BookingConfirmation";
 import Admin from "@/pages/Admin";
 
 function Router() {
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/services" component={Services} />
       <Route path="/booking" component={Booking} />
+      <Route path="/booking-confirmation" component={BookingConfirmation} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>

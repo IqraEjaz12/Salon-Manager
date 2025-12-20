@@ -48,13 +48,16 @@ export default function Booking() {
 
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     try {
-      await createAppointment(data);
+      const result = await createAppointment(data);
       toast({
         title: "Appointment Requested",
         description: "We've received your booking request. You'll receive a confirmation email shortly.",
         variant: "default", 
       });
-      setTimeout(() => setLocation('/'), 1500); // Redirect to home after 1.5 seconds
+      // Store the booking in localStorage and redirect to confirmation page
+      localStorage.setItem("lastBooking", JSON.stringify(result));
+      localStorage.setItem("services", JSON.stringify(services));
+      setTimeout(() => setLocation('/booking-confirmation'), 500); // Redirect to confirmation page
     } catch (error) {
       toast({
         title: "Booking Failed",
