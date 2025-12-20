@@ -17,6 +17,12 @@
   /* Cards: Pure White with warmth */
   --card: 0 0% 100%;
   --card-foreground: 240 5% 20%;
+  --card-border: 35 15% 90%;
+  
+  /* Popover */
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 5% 20%;
+  --popover-border: 35 15% 90%;
   
   /* Secondary: Soft Sage or Blush */
   --secondary: 35 20% 92%;
@@ -37,6 +43,16 @@
   --input: 35 15% 90%;
   --ring: 35 40% 55%;
   
+  /* Sidebar colors (for future use) */
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 240 5% 20%;
+  --sidebar-border: 35 15% 90%;
+  --sidebar-primary: 35 40% 55%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 350 30% 92%;
+  --sidebar-accent-foreground: 350 40% 40%;
+  --sidebar-ring: 35 40% 55%;
+  
   --radius: 0.5rem;
 
   --font-serif: 'Playfair Display', serif;
@@ -48,6 +64,10 @@
   --foreground: 35 10% 90%;
   --card: 240 5% 12%;
   --card-foreground: 35 10% 90%;
+  --card-border: 240 4% 16%;
+  --popover: 240 5% 12%;
+  --popover-foreground: 35 10% 90%;
+  --popover-border: 240 4% 16%;
   --primary: 35 40% 60%;
   --primary-foreground: 240 5% 10%;
   --secondary: 240 4% 16%;
@@ -61,6 +81,14 @@
   --border: 240 4% 16%;
   --input: 240 4% 16%;
   --ring: 35 40% 60%;
+  --sidebar: 240 5% 12%;
+  --sidebar-foreground: 35 10% 90%;
+  --sidebar-border: 240 4% 16%;
+  --sidebar-primary: 35 40% 60%;
+  --sidebar-primary-foreground: 240 5% 10%;
+  --sidebar-accent: 240 4% 16%;
+  --sidebar-accent-foreground: 35 10% 90%;
+  --sidebar-ring: 35 40% 60%;
 }
 
 @layer base {
