@@ -21,6 +21,8 @@ export interface IStorage {
   getAppointmentsByEmail(email: string): Promise<Appointment[]>;
   createAppointment(appointment: InsertAppointment): Promise<Appointment>;
   updateAppointmentStatus(id: number, status: string): Promise<Appointment | undefined>;
+  cancelAppointment(id: number): Promise<Appointment | undefined>;
+  rescheduleAppointment(id: number, newDate: Date): Promise<Appointment | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -61,6 +63,24 @@ export class DatabaseStorage implements IStorage {
     const [updated] = await db
       .update(appointments)
       .set({ status })
+      .where(eq(appointments.id, id))
+      .returning();
+    return updated;
+  }
+
+  async cancelAppointment(id: number): Promise<Appointment | undefined> {
+    const [updated] = await db
+      .update(appointments)
+      .set({ status: 'cancelled' })
+      .where(eq(appointments.id, id))
+      .returning();
+    return updated;
+  }
+
+  async rescheduleAppointment(id: number, newDate: Date): Promise<Appointment | undefined> {
+    const [updated] = await db
+      .update(appointments)
+      .set({ date: newDate })
       .where(eq(appointments.id, id))
       .returning();
     return updated;

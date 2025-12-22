@@ -74,6 +74,31 @@ export async function registerRoutes(
     res.json(updated);
   });
 
+  app.patch('/api/appointments/:id/cancel', async (req, res) => {
+    const updated = await storage.cancelAppointment(Number(req.params.id));
+    if (!updated) {
+      return res.status(404).json({ message: "Appointment not found" });
+    }
+    res.json(updated);
+  });
+
+  app.patch('/api/appointments/:id/reschedule', async (req, res) => {
+    try {
+      const { date } = req.body;
+      if (!date) {
+        return res.status(400).json({ message: "Date is required" });
+      }
+      const newDate = new Date(date);
+      const updated = await storage.rescheduleAppointment(Number(req.params.id), newDate);
+      if (!updated) {
+        return res.status(404).json({ message: "Appointment not found" });
+      }
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ message: "Invalid date format" });
+    }
+  });
+
   // Seed Data
   await seedDatabase();
 

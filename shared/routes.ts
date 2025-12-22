@@ -64,6 +64,24 @@ export const api = {
         200: z.custom<typeof appointments.$inferSelect>(),
         404: errorSchemas.notFound,
       },
+    },
+    cancel: {
+      method: 'PATCH' as const,
+      path: '/api/appointments/:id/cancel',
+      responses: {
+        200: z.custom<typeof appointments.$inferSelect>(),
+        404: errorSchemas.notFound,
+      },
+    },
+    reschedule: {
+      method: 'PATCH' as const,
+      path: '/api/appointments/:id/reschedule',
+      input: z.object({ date: z.coerce.date() }),
+      responses: {
+        200: z.custom<typeof appointments.$inferSelect>(),
+        400: errorSchemas.validation,
+        404: errorSchemas.notFound,
+      },
     }
   },
 };
